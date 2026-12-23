@@ -1,5 +1,9 @@
 # Legado Standalone Web Server
 
+[![CI](https://github.com/StarGazer114/legado-web-server/actions/workflows/ci.yml/badge.svg)](https://github.com/StarGazer114/legado-web-server/actions/workflows/ci.yml)
+[![Docker GHCR](https://github.com/StarGazer114/legado-web-server/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/StarGazer114/legado-web-server/actions/workflows/docker-publish.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 将 [`HapeLee/legado-with-MD3`](https://github.com/HapeLee/legado-with-MD3)（衍生自 [`gedoor/legado`](https://github.com/gedoor/legado)）内置的 Ktor Web 服务、完整书源规则引擎（CSS / XPath / JSONPath / Regex / Rhino JS 沙箱）、本地电子书解析引擎（TXT / EPUB / UMD / MOBI / AZW3 / Markdown）与语义化阅读核心独立剥离为**纯 JVM 服务端**，配备全新 **Material Design 3** 网页端，支持与 Android 原版 **Legado / Legado-MD3** 零魔改双向同步书架、阅读进度与阅读时长。
 
 ---
@@ -37,19 +41,51 @@
 
 ---
 
-## 快速部署（Docker Compose）
+## 快速部署（Docker）
+
+### 方式一：直接拉取预构建多架构镜像（推荐，无需编译）
+
+支持 `linux/amd64`（x86 服务器）与 `linux/arm64`（树莓派 / ARM VPS / NAS），镜像由 GitHub Actions 自动构建发布至 GHCR：
+
+```bash
+mkdir -p legado-web-server && cd legado-web-server
+curl -fsSLO https://raw.githubusercontent.com/StarGazer114/legado-web-server/main/docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/StarGazer114/legado-web-server/main/.env.example -o .env
+# 请务必编辑 .env 修改 AUTH_PASSWORD 为强密码
+docker compose up -d
+```
+
+或者使用单行 `docker run`：
+
+```bash
+docker run -d \
+  --name legado-web-server \
+  --restart unless-stopped \
+  -p 1122:1122 \
+  -e AUTH_USERNAME=admin \
+  -e AUTH_PASSWORD=change-me-strong-password \
+  -e TZ=Asia/Shanghai \
+  -v "$(pwd)/data:/data" \
+  ghcr.io/stargazer114/legado-web-server:latest
+```
+
+后续更新版本只需：
+
+```bash
+docker compose pull && docker compose up -d
+```
+
+### 方式二：本地从源码构建
 
 ```bash
 git clone https://github.com/StarGazer114/legado-web-server.git
 cd legado-web-server
 cp .env.example .env
 # 请务必修改 .env 中的 AUTH_PASSWORD 为强密码
-docker compose up -d --build
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 
 启动后访问 `http://<服务器IP>:1122`（默认账号 `admin`，密码为 `.env` 中的 `AUTH_PASSWORD`）。
-
-> 首次构建会下载 Gradle / pnpm 依赖，开启 Docker BuildKit（Docker 默认已启用）可缓存构建层，后续增量重建仅需 1~3 分钟。
 
 ---
 

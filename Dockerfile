@@ -1,5 +1,5 @@
-# Stage 1: Build redesigned Vue 3 + MD3 + LXGW WenKai frontend
-FROM node:22-alpine AS frontend-builder
+# Stage 1: Build redesigned Vue 3 + MD3 + LXGW WenKai frontend (platform-independent static bundle)
+FROM --platform=$BUILDPLATFORM node:22-alpine AS frontend-builder
 WORKDIR /frontend
 RUN npm install -g pnpm@12
 COPY frontend/package.json frontend/pnpm-lock.yaml frontend/pnpm-workspace.yaml ./
@@ -8,8 +8,8 @@ RUN --mount=type=cache,id=legado-pnpm,target=/root/.local/share/pnpm/store \
 COPY frontend/ ./
 RUN pnpm build
 
-# Stage 2: Build pure-JVM Ktor backend (core-rhino + core-book + server)
-FROM gradle:8-jdk21-alpine AS backend-builder
+# Stage 2: Build pure-JVM Ktor backend (platform-independent JARs; sqlite-jdbc bundles amd64 + arm64 musl native libs)
+FROM --platform=$BUILDPLATFORM gradle:8-jdk21-alpine AS backend-builder
 WORKDIR /workspace
 COPY settings.gradle.kts build.gradle.kts ./
 COPY gradle/ ./gradle/
@@ -25,6 +25,9 @@ RUN --mount=type=cache,id=legado-gradle,target=/home/gradle/.gradle/caches \
 
 # Stage 3: Minimal non-root JRE 21 runtime
 FROM eclipse-temurin:21-jre-alpine
+LABEL org.opencontainers.image.source="https://github.com/StarGazer114/legado-web-server" \
+      org.opencontainers.image.description="Standalone pure-JVM Legado Web Server with MD3 UI, Android WebDAV sync & offline browser cache" \
+      org.opencontainers.image.licenses="GPL-3.0-only"
 RUN apk add --no-cache curl tzdata \
     && addgroup -S legado \
     && adduser -S -G legado legado

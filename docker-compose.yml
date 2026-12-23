@@ -1,7 +1,6 @@
 services:
   legado-web:
-    build: .
-    image: legado-web-server:latest
+    image: ghcr.io/stargazer114/legado-web-server:latest
     container_name: legado-web-server
     restart: unless-stopped
     network_mode: bridge
@@ -14,6 +13,7 @@ services:
       AUTH_ENABLED: "${AUTH_ENABLED:-true}"
       AUTH_USERNAME: "${AUTH_USERNAME:-admin}"
       AUTH_PASSWORD: "${AUTH_PASSWORD:-legado123}"
+      AUTH_RESET_PASSWORD: "${AUTH_RESET_PASSWORD:-false}"
       AUTH_TOKEN_SECRET: "${AUTH_TOKEN_SECRET:-}"
       WEBDAV_SERVER_ENABLED: "${WEBDAV_SERVER_ENABLED:-true}"
       WEBDAV_AUTO_IMPORT_BACKUP: "${WEBDAV_AUTO_IMPORT_BACKUP:-true}"
@@ -24,6 +24,8 @@ services:
       EXT_WEBDAV_DIR: "${EXT_WEBDAV_DIR:-legado}"
       EXT_WEBDAV_SYNC_PROGRESS: "${EXT_WEBDAV_SYNC_PROGRESS:-true}"
       EXT_WEBDAV_SYNC_PROGRESS_PLUS: "${EXT_WEBDAV_SYNC_PROGRESS_PLUS:-true}"
+      EXT_WEBDAV_AUTO_SYNC_BACKUP: "${EXT_WEBDAV_AUTO_SYNC_BACKUP:-true}"
+      EXT_WEBDAV_AUTO_SYNC_READ_RECORD: "${EXT_WEBDAV_AUTO_SYNC_READ_RECORD:-true}"
       EXT_WEBDAV_SYNC_INTERVAL_SEC: "${EXT_WEBDAV_SYNC_INTERVAL_SEC:-300}"
       TZ: "${TZ:-Asia/Shanghai}"
     volumes:
