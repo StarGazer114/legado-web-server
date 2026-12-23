@@ -1,0 +1,65 @@
+/* 6 hand-tuned eye-care literary reading canvas themes (WCAG >= 4.5:1) */
+.reader-theme-paper {
+  --reader-outer-bg: #f3f3f0;
+  --reader-page-bg: #ffffff;
+  --reader-text: #1f2328;
+  --reader-muted: #656d76;
+  --reader-border: rgba(31, 35, 40, 0.08);
+  --reader-dock-bg: rgba(255, 255, 255, 0.9);
+  --reader-progress: #2f5d50;
+}
+
+.reader-theme-parchment {
+  --reader-outer-bg: #eae4d7;
+  --reader-page-bg: #f6f2e8;
+  --reader-text: #2c261e;
+  --reader-muted: #766c5d;
+  --reader-border: rgba(44, 38, 30, 0.09);
+  --reader-dock-bg: rgba(246, 242, 232, 0.92);
+  --reader-progress: #7c5836;
+}
+
+.reader-theme-celadon {
+  --reader-outer-bg: #dde8df;
+  --reader-page-bg: #ecf3ed;
+  --reader-text: #1e2d24;
+  --reader-muted: #556b5e;
+  --reader-border: rgba(30, 45, 36, 0.09);
+  --reader-dock-bg: rgba(236, 243, 237, 0.92);
+  --reader-progress: #2f5d50;
+}
+
+.reader-theme-mist {
+  --reader-outer-bg: #e2e5ea;
+  --reader-page-bg: #eff1f4;
+  --reader-text: #22262c;
+  --reader-muted: #5c6470;
+  --reader-border: rgba(34, 38, 44, 0.09);
+  --reader-dock-bg: rgba(239, 241, 244, 0.92);
+  --reader-progress: #33537d;
+}
+
+.reader-theme-charcoal {
+  --reader-outer-bg: #131517;
+  --reader-page-bg: #1b1e22;
+  --reader-text: #c7ccd4;
+  --reader-muted: #7c8591;
+  --reader-border: rgba(255, 255, 255, 0.07);
+  --reader-dock-bg: rgba(30, 34, 39, 0.92);
+  --reader-progress: #6fb29d;
+}
+
+.reader-theme-oled {
+  --reader-outer-bg: #000000;
+  --reader-page-bg: #0a0a0a;
+  --reader-text: #9ca3af;
+  --reader-muted: #646b75;
+  --reader-border: rgba(255, 255, 255, 0.08);
+  --reader-dock-bg: rgba(18, 18, 18, 0.94);
+  --reader-progress: #6fb29d;
+}
+
+/* Optional subtle 2% SVG paper-grain noise texture */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+}

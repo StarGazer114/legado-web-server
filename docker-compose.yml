@@ -1,0 +1,31 @@
+services:
+  legado-web:
+    build: .
+    image: legado-web-server:latest
+    container_name: legado-web-server
+    restart: unless-stopped
+    network_mode: bridge
+    ports:
+      - "${SERVER_PORT:-1122}:1122"
+    environment:
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: "1122"
+      DATA_DIR: "/data"
+      AUTH_ENABLED: "${AUTH_ENABLED:-true}"
+      AUTH_USERNAME: "${AUTH_USERNAME:-admin}"
+      AUTH_PASSWORD: "${AUTH_PASSWORD:-legado123}"
+      AUTH_TOKEN_SECRET: "${AUTH_TOKEN_SECRET:-}"
+      WEBDAV_SERVER_ENABLED: "${WEBDAV_SERVER_ENABLED:-true}"
+      WEBDAV_AUTO_IMPORT_BACKUP: "${WEBDAV_AUTO_IMPORT_BACKUP:-true}"
+      WEBDAV_DEFAULT_DIR: "${WEBDAV_DEFAULT_DIR:-legado}"
+      EXT_WEBDAV_URL: "${EXT_WEBDAV_URL:-}"
+      EXT_WEBDAV_ACCOUNT: "${EXT_WEBDAV_ACCOUNT:-}"
+      EXT_WEBDAV_PASSWORD: "${EXT_WEBDAV_PASSWORD:-}"
+      EXT_WEBDAV_DIR: "${EXT_WEBDAV_DIR:-legado}"
+      EXT_WEBDAV_SYNC_PROGRESS: "${EXT_WEBDAV_SYNC_PROGRESS:-true}"
+      EXT_WEBDAV_SYNC_PROGRESS_PLUS: "${EXT_WEBDAV_SYNC_PROGRESS_PLUS:-true}"
+      EXT_WEBDAV_SYNC_INTERVAL_SEC: "${EXT_WEBDAV_SYNC_INTERVAL_SEC:-300}"
+      TZ: "${TZ:-Asia/Shanghai}"
+    volumes:
+      - ./data:/data
+    # Drop custom .woff2/.ttf/.otf fonts into ./data/fonts/ to load them automatically
